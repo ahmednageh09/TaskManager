@@ -1,8 +1,24 @@
 import { useState, useCallback, useMemo } from 'react';
 
+/**
+ * Custom hook for managing tasks state and logic.
+ * Encapsulates adding, toggling, deleting, and sorting tasks.
+ * 
+ * @returns {Object} Task management methods and state
+ * @property {Array} tasks - List of tasks sorted by completion status
+ * @property {Function} addTask - Function to add a new task (returns success status)
+ * @property {Function} toggleTask - Function to toggle task completion
+ * @property {Function} deleteTask - Function to delete a task
+ * @property {Object} counts - Statistics about tasks { total, completed }
+ */
 export const useTaskManager = () => {
   const [tasks, setTasks] = useState([]);
 
+  /**
+   * Adds a new task to the list if it doesn't already exist.
+   * @param {string} text - The task description
+   * @returns {{success: boolean, message?: string}} Result of operation
+   */
   const addTask = useCallback((text) => {
     // trim the text to remove leading and trailing spaces
     const isDuplicate = tasks.some(task => task.text.toLowerCase() === text.trim().toLowerCase());

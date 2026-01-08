@@ -9,9 +9,14 @@ const TaskInput = ({ onAddTask }) => {
 
   const handleAddTask = () => {
     if (isInputEmpty) return;
-    onAddTask(text);
-    setText('');
-    Keyboard.dismiss();
+    
+    // onAddTask should return true if success, false if failed (e.g. duplicate)
+    const success = onAddTask(text);
+    
+    if (success) {
+        setText('');
+        Keyboard.dismiss();
+    }
   };
 
   return (

@@ -1,11 +1,47 @@
-import { memo } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { memo, useRef } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { theme } from '../styles/theme';
 
 const TaskItem = memo(({ task, onToggle, onDelete }) => {
+  const animatedValue = useRef(new Animated.Value(1)).current;
+
+  const handleDelete = () => {
+    Animated.timing(animatedValue, {
+      toValue: 0,
+      duration: 300,
+      useNativeDriver: false,
+    }).start(() => {
+      onDelete(task.id);
+    });
+  };
+
+  const containerStyle = {
+    opacity: animatedValue,
+    transform: [
+      {
+        scale: animatedValue.interpolate({
+          inputRange: [0, 1],
+          outputRange: [0.5, 1],
+        }),
+      },
+    ],
+    marginBottom: animatedValue.interpolate({
+        inputRange: [0, 1],
+        outputRange: [0, theme.spacing.s]
+    }),
+    height: animatedValue.interpolate({
+        inputRange: [0, 1],
+        outputRange: [0, 70]
+    })
+  };
+
   return (
-    <View style={[styles.container, task.completed && styles.containerCompleted]}>
+    <Animated.View style={[
+        styles.container, 
+        task.completed && styles.containerCompleted,
+        { opacity: animatedValue, transform: [{ scale: animatedValue }] }
+    ]}>
       <TouchableOpacity 
         style={styles.taskContent} 
         onPress={() => onToggle(task.id)}
@@ -24,7 +60,7 @@ const TaskItem = memo(({ task, onToggle, onDelete }) => {
       </TouchableOpacity>
       
       <TouchableOpacity 
-        onPress={() => onDelete(task.id)} 
+        onPress={handleDelete} 
         style={styles.deleteButton}
         accessibilityRole="button"
         accessibilityLabel="Delete task"
@@ -32,7 +68,7 @@ const TaskItem = memo(({ task, onToggle, onDelete }) => {
       >
         <Ionicons name="trash-outline" size={24} color={theme.colors.danger} />
       </TouchableOpacity>
-    </View>
+    </Animated.View>
   );
 });
 

@@ -4,6 +4,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import TaskInput from './src/components/TaskInput';
 import TaskItem from './src/components/TaskItem';
 import Toast from './src/components/Toast';
+import EmptyState from './src/components/EmptyState';
 import { theme } from './src/styles/theme';
 import { useTaskManager } from './src/hooks/useTaskManager';
 
@@ -16,7 +17,14 @@ export default function App() {
     const result = addTask(text);
     if (!result.success) {
       setToast({ visible: true, message: result.message });
+      return false;
     }
+    return true;
+  };
+
+  const handleDeleteTask = (id) => {
+    deleteTask(id);
+    setToast({ visible: true, message: 'Task deleted successfully' });
   };
 
   const hideToast = () => {
@@ -24,7 +32,7 @@ export default function App() {
   };
 
   return (
-    <SafeAreaProvider>
+    <SafeAreaProvider style={styles.container}>
       <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
         <StatusBar barStyle="dark-content" backgroundColor={theme.colors.background} />
         <View style={styles.header}>
@@ -45,16 +53,13 @@ export default function App() {
               <TaskItem 
                 task={item} 
                 onToggle={toggleTask} 
-                onDelete={deleteTask} 
+                onDelete={handleDeleteTask} 
               />
             )}
             contentContainerStyle={styles.listContent}
             keyboardShouldPersistTaps="handled"
             ListEmptyComponent={
-              <View style={styles.emptyState}>
-                  <Text style={styles.emptyText}>No tasks yet</Text>
-                  <Text style={styles.emptySubtext}>Add a task to get started!</Text>
-              </View>
+              <EmptyState />
             }
           />
           
@@ -110,19 +115,4 @@ const styles = StyleSheet.create({
     paddingBottom: theme.spacing.l,
     backgroundColor: theme.colors.background, 
   },
-  emptyState: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingTop: 60,
-  },
-  emptyText: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: theme.colors.text.primary,
-    marginBottom: theme.spacing.s,
-  },
-  emptySubtext: {
-    fontSize: 14,
-    color: theme.colors.text.placeholder,
-  }
 });

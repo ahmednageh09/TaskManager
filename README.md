@@ -8,9 +8,9 @@ A Task Manager application built with React Native (Expo). This project demonstr
 - **Smart Sorting**: Active tasks appear at the top; completed tasks automatically move to the bottom.
 - **Progress Tracking**: Visual counter showing "X/Y Done" to track productivity.
     - **Premium UX**: 
-    - Smooth interactions with touchable feedback.
-    - Dimmed visual state for completed tasks.
-    - "Add" button disabled when input is empty.
+        - Smooth interactions with touchable feedback.
+        - Dimmed visual state for completed tasks.
+        - "Add" button disabled when input is empty.
     - **Duplicate Detection**: Prevents adding identical tasks to keep your list clean.
     - **Smart Notifications**: Animated toast messages for system feedback.
 - **Platform Optimized**: Fully responsive on iOS, Android, and Web.
@@ -26,7 +26,7 @@ A Task Manager application built with React Native (Expo). This project demonstr
     - `StyleSheet` for performance.
     - Centralized `theme.js` for design tokens (colors, spacing, shadows).
 - **Libraries**:
-    - `react-native-safe-area-context`: Currently recommended for safe area management instead of `SafeAreaView` that's become deprecated.
+    - `react-native-safe-area-context`: Handling safe area insets.
     - `@expo/vector-icons`: For high-quality, vector-based iconography.
 
 ## Project Structure
@@ -35,9 +35,10 @@ A Task Manager application built with React Native (Expo). This project demonstr
 TaskManager/
 ├── src/
 │   ├── components/
+│   │   ├── EmptyState.js   # "No tasks" placeholder component
 │   │   ├── TaskInput.js    # Input component with validation
-│   │   └── TaskItem.js     # Memoized list item with accessibility props
-│   │   └── Toast.js        # Toast component for system feedback on adding duplicate tasks
+│   │   ├── TaskItem.js     # Memoized list item with accessibility props
+│   │   └── Toast.js        # Notification component for feedback
 │   ├── hooks/
 │   │   └── useTaskManager.js # Encapsulated business logic
 │   └── styles/
