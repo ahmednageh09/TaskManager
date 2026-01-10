@@ -8,21 +8,25 @@ import EmptyState from './src/components/EmptyState';
 import { theme } from './src/styles/theme';
 import { useTaskManager } from './src/hooks/useTaskManager';
 
+interface ToastState {
+  visible: boolean;
+  message: string;
+}
+
 export default function App() {
   const { tasks, addTask, toggleTask, deleteTask, counts } = useTaskManager();
-  const [toast, setToast] = useState({ visible: false, message: '' });
+  const [toast, setToast] = useState<ToastState>({ visible: false, message: '' });
 
-  // handle add task with duplicate check
-  const handleAddTask = (text) => {
+  const handleAddTask = (text: string) => {
     const result = addTask(text);
     if (!result.success) {
-      setToast({ visible: true, message: result.message });
+      setToast({ visible: true, message: result.message || 'An error occurred' });
       return false;
     }
     return true;
   };
 
-  const handleDeleteTask = (id) => {
+  const handleDeleteTask = (id: string) => {
     deleteTask(id);
     setToast({ visible: true, message: 'Task deleted successfully' });
   };
@@ -103,7 +107,7 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: theme.spacing.l,
     paddingTop: theme.spacing.s,
-    paddingBottom: 100, // Space for input
+    paddingBottom: 100,
   },
   inputWrapper: {
     position: 'absolute',

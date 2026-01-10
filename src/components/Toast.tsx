@@ -2,7 +2,13 @@ import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
 import { theme } from '../styles/theme';
 
-const Toast = ({ message, visible, onHide }) => {
+interface ToastProps {
+  message: string;
+  visible: boolean;
+  onHide: () => void;
+}
+
+const Toast: React.FC<ToastProps> = ({ message, visible, onHide }) => {
   const opacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {

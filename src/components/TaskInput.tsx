@@ -2,7 +2,11 @@ import { useState } from 'react';
 import { View, TextInput, TouchableOpacity, Text, StyleSheet, Keyboard } from 'react-native';
 import { theme } from '../styles/theme';
 
-const TaskInput = ({ onAddTask }) => {
+interface TaskInputProps {
+  onAddTask: (text: string) => boolean | void | { success: boolean, message?: string };
+}
+
+const TaskInput: React.FC<TaskInputProps> = ({ onAddTask }) => {
   const [text, setText] = useState('');
   
   const isInputEmpty = text.trim().length === 0;
@@ -10,7 +14,6 @@ const TaskInput = ({ onAddTask }) => {
   const handleAddTask = () => {
     if (isInputEmpty) return;
     
-    // onAddTask should return true if success, false if failed (e.g. duplicate)
     const success = onAddTask(text);
     
     if (success) {

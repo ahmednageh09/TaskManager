@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { theme } from '../styles/theme';
 
-const EmptyState = () => {
+const EmptyState: React.FC = () => {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>No tasks yet</Text>

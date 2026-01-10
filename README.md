@@ -1,69 +1,69 @@
-# React Native Task Manager
+# Task Manager
 
-A Task Manager application built with React Native (Expo). This project demonstrates modern mobile development best practices, including custom hooks, separating concerns, and centralized theming.
+A React Native task management application built with Expo and TypeScript. This project focuses on clean architecture, performance optimization, and comprehensive testing.
 
-## Features
+## Key Features
 
-- **Task Management**: Create, view, and delete tasks.
-- **Smart Sorting**: Active tasks appear at the top; completed tasks automatically move to the bottom.
-- **Progress Tracking**: Visual counter showing "X/Y Done" to track productivity.
-    - **Premium UX**: 
-        - Smooth interactions with touchable feedback.
-        - Dimmed visual state for completed tasks.
-        - "Add" button disabled when input is empty.
-    - **Duplicate Detection**: Prevents adding identical tasks to keep your list clean.
-    - **Smart Notifications**: Animated toast messages for system feedback.
-- **Platform Optimized**: Fully responsive on iOS, Android, and Web.
+- **Task Management**: Add, toggle, and delete tasks.
+- **Auto-Sorting**: Completed tasks are automatically moved to the bottom of the list.
+- **Duplicate Prevention**: Normalized text checking to prevent duplicate entries.
+- **Theme System**: Centralized design tokens for consistent colors and spacing.
+- **Accessibility**: Semantic roles and accessibility labels for better screen reader support.
 
-## Tech Stack & Best Practices
+## Technical Implementation
 
-- **React Native (Expo)**: For rapid, cross-platform development.
-- **React Hooks**: 
-    - `useState` for local state.
-    - `useCallback` & `useMemo` for performance optimization.
-    - Custom `useTaskManager` hook for business logic separation.
-- **Styling**: 
-    - `StyleSheet` for performance.
-    - Centralized `theme.js` for design tokens (colors, spacing, shadows).
-- **Libraries**:
-    - `react-native-safe-area-context`: Handling safe area insets.
-    - `@expo/vector-icons`: For high-quality, vector-based iconography.
+- **State Management**: Uses React state with a custom `useTaskManager` hook to encapsulate business logic.
+- **Performance**: 
+  - Memoized components (`React.memo`) and callbacks (`useCallback`) to prevent unnecessary re-renders.
+  - Efficient duplicate detection using a `Set` reference for O(1) lookups.
+- **Animations**: `Animated` API for smooth task deletions and toast notifications.
+- **Testing**: 
+  - 100% logic coverage for the core task management hook.
+  - UI component testing using React Native Testing Library.
+  - custom mocks for external dependencies like `@expo/vector-icons`.
 
 ## Project Structure
 
-```
+```text
 TaskManager/
 ├── src/
 │   ├── components/
-│   │   ├── EmptyState.js   # "No tasks" placeholder component
-│   │   ├── TaskInput.js    # Input component with validation
-│   │   ├── TaskItem.js     # Memoized list item with accessibility props
-│   │   └── Toast.js        # Notification component for feedback
+│   │   ├── EmptyState.tsx   # Placeholder for empty lists
+│   │   ├── TaskInput.tsx    # Controlled input with validation
+│   │   ├── TaskItem.tsx     # Memoized task component with animations
+│   │   └── Toast.tsx        # Notification system
 │   ├── hooks/
-│   │   └── useTaskManager.js # Encapsulated business logic
+│   │   └── useTaskManager.ts # Core business logic hook
 │   └── styles/
-│       └── theme.js        # Design system tokens
-├── App.js                  # Main entry point (View-Controller)
+│       └── theme.ts        # Design system tokens
+├── App.tsx                 # Main entry point
 ├── app.json                # Expo configuration
-└── README.md               # Documentation
+├── tsconfig.json           # TypeScript configuration
+└── README.md
 ```
 
-## Setup & Running
+## Third-Party Libraries
 
-1.  **Install Dependencies**:
-    ```bash
-    npm install
-    ```
-2.  **Start the Application**:
-    ```bash
-    npx expo start
-    ```
-    - Press `w` for Web.
-    - Press `i` for iOS Simulator (requires Xcode/Mac).
-    - Press `a` for Android Emulator (requires Android Studio).
-    - Scan QR code for physical device (Expo Go).
+- **Expo**: Framework for rapid development and cross-platform compatibility.
+- **react-native-safe-area-context**: Used to handle various safe area insets (notches, home indicators) across different devices.
+- **@expo/vector-icons**: Provides the iconography used for checkboxes and deletion actions.
+- **React Native Testing Library**: Used for component integration testing to ensure UI reliability.
+- **Jest**: The test runner used for all unit and integration tests.
 
-## Notes
+## Getting Started
 
-- **State Management**: Uses local component state as requested. Data does not persist across app restarts.
-- **Performance**: List items are wrapped in `React.memo` and handlers are memoized to minimize re-renders.
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+2. **Start the app**:
+   ```bash
+   npx expo start
+   ```
+
+3. **Run tests**:
+   ```bash
+   npm test
+   ```
+

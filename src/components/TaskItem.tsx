@@ -3,7 +3,15 @@ import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native
 import { Ionicons } from '@expo/vector-icons';
 import { theme } from '../styles/theme';
 
-const TaskItem = memo(({ task, onToggle, onDelete }) => {
+import { Task } from '../hooks/useTaskManager';
+
+interface TaskItemProps {
+  task: Task;
+  onToggle: (id: string) => void;
+  onDelete: (id: string) => void;
+}
+
+const TaskItem: React.FC<TaskItemProps> = memo(({ task, onToggle, onDelete }) => {
   const animatedValue = useRef(new Animated.Value(1)).current;
 
   const handleDelete = () => {
